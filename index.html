@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="no-referrer" />
+  <title>Apoio e Prevenção — Acesso Anônimo</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span>Cuidado &amp; Prevenção</span>
+        <span class="anon-pill">Sem cadastro • Anônimo</span>
+      </div>
+      <button type="button" class="btn btn-exit" id="quickExitBtn" title="Sair rapidamente para uma página neutra">
+        Sair rápido (ESC)
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" id="mainHero">
+      <h1>Informação direta, palestras e locais de ajuda sem julgamento</h1>
+      <p>
+        Encontre serviços de testagem, prevenção, palestras e espaços de acolhimento com total privacidade.
+        Você não precisa criar conta nem informar dados pessoais.
+      </p>
+
+      <div class="quick-guide">
+        <div class="quick-guide-title">Guia rápido interativo — O que você procura agora?</div>
+        <div class="guide-options" id="guideOptions">
+          <button type="button" class="guide-btn" data-guide="urgencia">Situação recente / urgência (PEP)</button>
+          <button type="button" class="guide-btn" data-guide="testagem">Testagem rápida e sigilo</button>
+          <button type="button" class="guide-btn" data-guide="palestras">Palestras, oficinas e rodas de conversa</button>
+          <button type="button" class="guide-btn" data-guide="prevencao">Prevenção contínua (PrEP e insumos)</button>
+        </div>
+        <div class="guide-feedback" id="guideFeedback" hidden></div>
+      </div>
+
+      <div class="privacy-note">
+        <strong>Privacidade na navegação:</strong> sem login, sem cadastro e sem salvar buscas. Em aparelhos compartilhados, use também a aba anônima do navegador.
+      </div>
+    </section>
+
+    <div class="tabs" role="tablist" id="mainTabs">
+      <button type="button" class="tab-btn active" data-tab="locais" role="tab">Locais e palestras</button>
+      <button type="button" class="tab-btn" data-tab="informacoes" role="tab">Informações diretas</button>
+    </div>
+
+    <section id="panel-locais" class="panel active">
+      <div class="filters-box">
+        <div class="search-row">
+          <input
+            type="search"
+            id="searchLocais"
+            class="search-input"
+            placeholder="Buscar por bairro, centro, palestra, oficina ou serviço..."
+            aria-label="Buscar locais e palestras"
+          />
+          <button type="button" class="btn" id="clearFiltersBtn">Limpar filtros</button>
+        </div>
+        <div class="chips" id="serviceChips"></div>
+      </div>
+
+      <div class="results-meta">
+        <span id="resultsCount">Carregando locais...</span>
+        <span>Clique em um card para ver detalhes</span>
+      </div>
+
+      <div id="locaisGrid" class="grid"></div>
+    </section>
+
+    <section id="panel-informacoes" class="panel">
+      <div class="filters-box">
+        <div class="search-row" style="margin-bottom: 0;">
+          <input
+            type="search"
+            id="searchInfo"
+            class="search-input"
+            placeholder="Buscar dúvida (ex.: janela imunológica, prevenção combinada, PEP, palestras)..."
+            aria-label="Buscar informações"
+          />
+        </div>
+      </div>
+      <div id="informacoesGrid" class="grid" style="margin-top: 14px;"></div>
+    </section>
+
+    <section id="panel-saida-rapida" class="panel">
+      <div class="safe-exit-box">
+        <h2>Tela neutra ativada</h2>
+        <p>
+          O conteúdo anterior foi ocultado da tela. Quando quiser voltar para a página inicial ou abrir uma página neutra externa, use as opções abaixo.
+        </p>
+        <div class="safe-exit-actions">
+          <button type="button" class="btn btn-primary" id="backHomeBtn">
+            Voltar para a página inicial
+          </button>
+          <a
+            href="https://www.climatempo.com.br/"
+            class="btn"
+            rel="noopener noreferrer"
+          >
+            Abrir página neutra externa
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <p class="disclaimer" id="mainDisclaimer">
+      Aviso: esta ferramenta apoia o acesso à informação, espaços educativos e serviços de saúde, mas não substitui avaliação médica ou profissional.
+    </p>
+  </main>
+
+  <!-- Modal interativo de detalhes do local -->
+  <div class="modal-backdrop" id="localModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <div>
+          <span class="badge" id="modalType"></span>
+          <h2 id="modalTitle" style="margin: 6px 0 2px; font-size: 1.15rem;"></h2>
+          <p id="modalLocation" class="card-sub"></p>
+        </div>
+        <button type="button" class="btn" id="closeModalBtn" aria-label="Fechar detalhes">Fechar</button>
+      </div>
+      <div id="modalServices" class="tags" style="margin-top: 12px;"></div>
+      <div class="modal-section">
+        <strong>Horários / Programação:</strong>
+        <p id="modalHours" style="margin: 4px 0 0;"></p>
+      </div>
+      <div class="modal-section">
+        <strong>Acolhimento e atividades:</strong>
+        <p id="modalObs" style="margin: 4px 0 0;"></p>
+      </div>
+      <div class="modal-footer">
+        <a id="modalMapLink" class="btn btn-primary" href="#" target="_blank" rel="noopener noreferrer">
+          Abrir localização no mapa
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
